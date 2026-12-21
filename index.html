@@ -8,7 +8,7 @@
 :root{--bg:#dfe6e2;--fg:#14211d;--card:#fff;--hot:#1f4fd8;--on:#fff}
 @media(prefers-color-scheme:dark){:root{--bg:#111a18;--fg:#e4eee9;--card:#1b2724;--hot:#8fb0ff;--on:#0c1220}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,serif}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,serif}
 main{width:100%;max-width:560px}
 h1{font-size:clamp(2.4rem,10vw,4rem);line-height:1;margin:0 0 12px}
 fieldset{border:0;padding:0;margin:24px 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -21,17 +21,64 @@ button{width:100%;padding:20px;border:0;background:var(--hot);color:var(--on);fo
 button:disabled{opacity:.6;cursor:wait}
 #out{margin-top:20px;padding:16px;background:var(--card);overflow-wrap:anywhere}
 a{color:var(--hot)}
+aside{width:100%;max-width:560px;margin-top:24px;padding:16px;background:var(--card);border:3px solid var(--hot)}
+aside h2{margin:0 0 8px;font-size:1.2rem}
+aside a.btn{display:block;margin-top:10px;padding:12px;text-align:center;background:var(--hot);color:var(--on);font-weight:bold;text-decoration:none}
+@media(min-width:1100px){aside{position:fixed;right:24px;top:24px;width:230px;margin:0}}
+dialog{max-width:420px;width:calc(100% - 32px);padding:24px;border:3px solid var(--fg);background:var(--card);color:var(--fg)}
+dialog{max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+[hidden]{display:none}
+#x{float:right;width:auto;padding:0 8px;background:none;color:var(--fg);font-size:1.6rem;line-height:1.2}
+input.switch{position:static;opacity:1;appearance:none;width:52px;height:28px;margin:0 10px 0 0;border-radius:14px;background:#777;vertical-align:middle;cursor:pointer}
+input.switch::before{content:"";display:block;width:22px;height:22px;margin:3px;border-radius:50%;background:#fff;transition:transform .2s}
+input.switch:checked{background:var(--hot)}
+input.switch:checked::before{transform:translateX(24px)}
+input.switch:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input.switch+span,input.switch:checked+span{display:inline;padding:0;border:0;background:none;color:var(--fg)}
 </style>
 </head>
 <body>
+<dialog id="warn" aria-labelledby="wt">
+  <h2 id="wt">Before you dig in</h2>
+  <p>Not everything on the Internet Archive is suitable for people under 18. This site picks items at random and its keyword filter can’t catch everything, so you might still see mature, offensive or disturbing content.</p>
+  <form method="dialog"><button>I understand</button></form>
+</dialog>
+<dialog id="sure" aria-labelledby="st">
+  <h2 id="st">Are you sure?</h2>
+  <p>Gore can include real people badly hurt or dying. Seeing it can cause shock, nausea, anxiety, trouble sleeping, nightmares and images that keep coming back. Watching it repeatedly can leave you feeling numb or more on edge.</p>
+  <p>If you still turn it on:</p>
+  <ul>
+    <li>You can close the tab at any moment. You don’t have to finish anything.</li>
+    <li>Skip it if you’re stressed, low, alone late at night or have been through something traumatic.</li>
+    <li>Don’t show or send it to people who didn’t ask to see it.</li>
+    <li>If it stays on your mind, talk to someone you trust. If it lasts more than a few weeks or disrupts your sleep or daily life, see a doctor or therapist.</li>
+  </ul>
+  <form method="dialog">
+    <button value="no" autofocus>No, keep gore hidden</button>
+    <p></p>
+    <button value="yes">Yes, allow gore</button>
+  </form>
+</dialog>
 <main>
   <h1>Random Archive</h1>
   <p>Pull a random item out of the Internet Archive. Pick a kind, then press the button.</p>
   <fieldset id="types"><legend>What kind of thing?</legend></fieldset>
+  <p><label><input type="checkbox" role="switch" id="gore" class="switch" autocomplete="off"><span>Allow gore (may include graphic injury or death)</span></label></p>
   <button id="go">Take me somewhere random</button>
   <div id="out" role="status">Items come from strangers’ uploads, so some may be strange or not safe for work.</div>
 </main>
+<aside id="talk" aria-labelledby="help" hidden>
+  <button type="button" id="x" aria-label="Close">×</button>
+  <h2 id="help">Need to talk to someone?</h2>
+  <p>If something you saw here upset you, or you’re struggling for any reason, you can call or text 988, the Suicide &amp; Crisis Lifeline in the US. If you’re in immediate danger, call 911.</p>
+  <a class="btn" href="tel:988">Call 988</a>
+  <a class="btn" href="sms:988">Text 988</a>
+  <a class="btn" href="https://988lifeline.org" target="_blank" rel="noopener">Chat at 988lifeline.org</a>
+  <p>Outside the US, find a local line at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+</aside>
 <script>
+document.getElementById("warn").showModal();
 const TYPES = {
   "Anything": "", "Audio": "audio", "Images": "image", "Video": "movies",
   "Books and texts": "texts", "Software": "software", "Old web collections": "web"
@@ -44,6 +91,20 @@ Object.entries(TYPES).forEach(([name, value], i) => {
   box.insertAdjacentHTML("beforeend",
     `<label><input type="radio" name="t" value="${value}" ${i ? "" : "checked"}><span>${name}</span></label>`);
 });
+
+// Items mentioning these words are skipped. Add your own to the list.
+const BLOCKED = ["porn", "porno", "pornography", "xxx", "nsfw", "hentai", "erotic", "erotica",
+  "sex", "sexual", "nude", "nudes", "nudity", "naked", "fetish", "playboy", "penthouse",
+  "hustler", "18+", "adults only"];
+const GORE = ["gore", "gory", "graphic violence", "beheading", "decapitation"];
+
+// Sexual words are always blocked. Gore words are blocked unless the box is ticked.
+function filter() {
+  const list = document.getElementById("gore").checked ? BLOCKED : BLOCKED.concat(GORE);
+  const words = list.map(w => `"${w}"`).join(" OR ");
+  return ["title", "subject", "description"].map(f => ` AND NOT ${f}:(${words})`).join("")
+    + " AND NOT collection:(no-preview OR deemphasize)";
+}
 
 async function search(q, rows, page) {
   const p = new URLSearchParams({ q, rows, page, output: "json" });
@@ -62,7 +123,7 @@ async function randomItem(type) {
   const end = Date.now() - 2 * 864e5;
   for (let tries = 0; tries < 15; tries++) {
     const day = new Date(start + Math.random() * (end - start)).toISOString().slice(0, 10);
-    let q = `publicdate:[${day} TO ${day}] AND NOT mediatype:collection`;
+    let q = `publicdate:[${day} TO ${day}] AND NOT mediatype:collection` + filter();
     if (type) q += ` AND mediatype:${type}`;
     const { numFound } = await search(q, 0, 1);
     if (!numFound) continue;
@@ -74,6 +135,21 @@ async function randomItem(type) {
   throw new Error("No item found after 15 tries");
 }
 
+const gore = document.getElementById("gore");
+const sure = document.getElementById("sure");
+gore.onchange = () => {
+  if (!gore.checked) { talk.hidden = true; return; }
+  gore.checked = false; // stays off until the person says yes
+  sure.returnValue = "";
+  sure.showModal();
+};
+const talk = document.getElementById("talk");
+sure.onclose = () => {
+  gore.checked = sure.returnValue === "yes";
+  talk.hidden = !gore.checked;
+};
+document.getElementById("x").onclick = () => { talk.hidden = true; };
+
 go.onclick = async () => {
   // Open the tab during the click so popup blockers allow it.
   const tab = window.open("", "_blank");
@@ -81,7 +157,7 @@ go.onclick = async () => {
   go.disabled = true;
   out.textContent = "Digging through the archive…";
   try {
-    const item = await randomItem(document.querySelector("input:checked").value);
+    const item = await randomItem(document.querySelector("input[name=t]:checked").value);
     const url = "https://archive.org/details/" + encodeURIComponent(item.identifier);
     const link = document.createElement("a");
     link.href = url;
