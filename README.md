@@ -7,6 +7,7 @@ A one-button website that takes you to a random item on [archive.org](https://ar
 - Choose Anything, Audio, Images, Video, Books and texts, Software or Old web collections
 - Gore is hidden by default and can be allowed with a toggle; the sexual content filter is always on
 - Narrow results by keywords, year range and file type
+- History with saved favourites, copy link, remembered search settings and an R shortcut
 - No fixed list of links: items are looked up live
 - A single `index.html` file with no build step, dependencies or API key
 
