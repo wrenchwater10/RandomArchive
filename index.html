@@ -4,40 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Random Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#dfe6e2;--fg:#14211d;--card:#fff;--hot:#1f4fd8;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#111a18;--fg:#e4eee9;--card:#1b2724;--hot:#8fb0ff;--on:#0c1220}}
+:root{color-scheme:dark;--bg:#1a1820;--panel:#111014;--side:#17161a;--line:#2b2a30;--text:#fff;--dim:#8a8890}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,serif}
-main{width:100%;max-width:560px}
-h1{font-size:clamp(2.4rem,10vw,4rem);line-height:1;margin:0 0 12px}
-fieldset{border:0;padding:0;margin:24px 0;display:flex;flex-wrap:wrap;gap:8px}
-legend{margin-bottom:8px}
-label span{display:block;padding:8px 14px;border:2px solid var(--fg);cursor:pointer}
-input{position:absolute;opacity:0}
-input:checked+span{background:var(--fg);color:var(--bg)}
-input:focus-visible+span,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-button{width:100%;padding:20px;border:0;background:var(--hot);color:var(--on);font:bold 1.4rem Georgia,serif;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-#out{margin-top:20px;padding:16px;background:var(--card);overflow-wrap:anywhere}
-a{color:var(--hot)}
-aside{width:100%;max-width:560px;margin-top:24px;padding:16px;background:var(--card);border:3px solid var(--hot)}
-aside h2{margin:0 0 8px;font-size:1.2rem}
-aside a.btn{display:block;margin-top:10px;padding:12px;text-align:center;background:var(--hot);color:var(--on);font-weight:bold;text-decoration:none}
-@media(min-width:1100px){aside{position:fixed;right:24px;top:24px;width:230px;margin:0}}
-dialog{max-width:420px;width:calc(100% - 32px);padding:24px;border:3px solid var(--fg);background:var(--card);color:var(--fg)}
-dialog{max-height:90vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.75)}
-[hidden]{display:none}
-#x{float:right;width:auto;padding:0 8px;background:none;color:var(--fg);font-size:1.6rem;line-height:1.2}
-input.switch{position:static;opacity:1;appearance:none;width:52px;height:28px;margin:0 10px 0 0;border-radius:14px;background:#777;vertical-align:middle;cursor:pointer}
-input.switch::before{content:"";display:block;width:22px;height:22px;margin:3px;border-radius:50%;background:#fff;transition:transform .2s}
-input.switch:checked{background:var(--hot)}
-input.switch:checked::before{transform:translateX(24px)}
-input.switch:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-input.switch+span,input.switch:checked+span{display:inline;padding:0;border:0;background:none;color:var(--fg)}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.opts input,.opts select{position:static;opacity:1;display:block;width:100%;padding:8px;font:inherit;background:var(--card);color:var(--fg);border:2px solid var(--fg)}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:var(--bg);color:var(--text);font:500 15px/1.5 Montserrat,sans-serif}
+.panel,aside,dialog{background:var(--panel);border:1px solid #4a4952;border-radius:6px;color:var(--text)}
+.panel{width:100%;max-width:660px}
+header{display:flex;gap:28px;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line)}
+h1{margin:0;font:700 14px "Roboto Mono",monospace}
+header span,nav small,legend,.opts label{font:12px "Roboto Mono",monospace;color:var(--dim)}
+.body{display:flex;min-height:330px}
+nav{width:160px;flex:none;background:var(--side);border-right:1px solid var(--line);padding-top:12px}
+nav button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 14px 10px 18px;background:none;border:0;border-left:3px solid transparent;color:var(--dim);font:700 14px Montserrat,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{color:#fff;border-left-color:#fff;background:#222126}
+main{flex:1;min-width:0;padding:18px 22px}
+fieldset{border:0;margin:0;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row b{display:block;font-weight:500}
+.row em{display:block;font-style:normal;font-size:12px;color:var(--dim)}
+input[type=radio]{position:absolute;opacity:0}
+.chip{display:inline-block;min-width:40px;padding:3px 8px;text-align:center;border:1px solid #55535c;border-radius:4px;font:700 11px "Roboto Mono",monospace;color:var(--dim);cursor:pointer}
+input:checked~.chip,input:checked+.chip{background:#fff;border-color:#fff;color:#111}
+input:focus-visible~.chip,input:focus-visible+.chip,button:focus-visible,a:focus-visible{outline:2px solid #8fb0ff;outline-offset:2px}
+.opts{display:grid;gap:12px}
+.opts input,.opts select{display:block;width:100%;margin-top:4px;padding:8px;background:var(--side);border:1px solid #55535c;border-radius:4px;color:#fff;font:500 14px Montserrat,sans-serif}
+footer{padding:16px 22px;border-top:1px solid var(--line)}
+#go,dialog button,aside a.btn{display:block;width:100%;padding:12px;background:#fff;color:#111;border:0;border-radius:4px;font:700 14px Montserrat,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+#go:disabled{opacity:.6;cursor:wait}
+#out{margin-top:10px;font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+a{color:#fff}
+aside{width:100%;max-width:660px;padding:18px}
+aside h2{margin:0;font-size:16px}
+aside a.btn{margin-top:8px}
+#x{float:right;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+@media(min-width:1200px){aside{position:fixed;right:20px;top:20px;width:240px}}
+@media(max-width:520px){nav{width:118px}nav small{display:none}main{padding:14px}}
+dialog{max-width:440px;width:calc(100% - 32px);max-height:90vh;overflow:auto;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.body{overflow:hidden;align-items:stretch}
+nav{position:relative}
+.ind{position:absolute;left:0;right:0;top:0;background:#222126;border-left:3px solid #fff;transition:transform .45s var(--ease),height .45s var(--ease)}
+nav button{position:relative;border-left-color:transparent!important;background:none!important;transition:color .3s}
+nav button:hover{color:#fff}
+main{align-self:flex-start}
+section{animation:in .5s var(--ease) both}
+.chip,.opts input,.opts select{transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.row:hover .chip{border-color:#fff}
+.chip:active{transform:scale(.92)}
+#go,dialog button,aside a.btn{transition:transform .25s var(--ease),opacity .25s}
+#go:hover,dialog button:hover,aside a.btn:hover{transform:translateY(-2px)}
+#go:active,dialog button:active,aside a.btn:active{transform:scale(.98)}
+dialog[open]{animation:pop .4s var(--ease)}
+dialog[open]::backdrop{animation:fade .4s ease}
+aside:not([hidden]),#out>*{animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:12px;color:var(--dim)}
+.mini{padding:4px 10px;background:none;border:1px solid #55535c;border-radius:4px;color:#fff;font:700 11px "Roboto Mono",monospace;cursor:pointer;transition:border-color .25s}
+.mini:hover{border-color:#fff}
+.mini:disabled{opacity:.4;cursor:default}
+#list{list-style:none;margin:0 0 12px;padding:0;max-height:260px;overflow:auto}
+#list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;animation:in .4s var(--ease) both}
 </style>
 </head>
 <body>
@@ -62,24 +94,46 @@ input.switch+span,input.switch:checked+span{display:inline;padding:0;border:0;ba
     <button value="yes">Yes, allow gore</button>
   </form>
 </dialog>
+<div class="panel">
+<header><h1>RANDOM ARCHIVE</h1><span>archive.org roulette</span></header>
+<div class="body">
+<nav role="tablist">
+  <div class="ind" aria-hidden="true"></div>
+  <button role="tab" aria-selected="true" data-tab="type">type <small>01</small></button>
+  <button role="tab" aria-selected="false" data-tab="search">search <small>02</small></button>
+  <button role="tab" aria-selected="false" data-tab="content">content <small>03</small></button>
+  <button role="tab" aria-selected="false" data-tab="history">history <small>04</small></button>
+</nav>
 <main>
-  <h1>Random Archive</h1>
-  <p>Pull a random item out of the Internet Archive. Pick a kind, then press the button.</p>
-  <fieldset id="types"><legend>What kind of thing?</legend></fieldset>
-  <div class="opts">
-    <label>Keywords <input id="kw" placeholder="e.g. jazz piano"></label>
-    <label>File type <select id="fmt">
+  <section id="type"><fieldset id="types"><legend>TYPE</legend></fieldset></section>
+  <section id="search" hidden><div class="opts">
+    <label>keywords <input id="kw" placeholder="e.g. jazz piano"></label>
+    <label>file type <select id="fmt">
       <option value="">Any</option><option>MP3</option><option>FLAC</option><option>Ogg Vorbis</option>
       <option>JPEG</option><option>PNG</option><option>GIF</option><option>MPEG4</option>
       <option>PDF</option><option>EPUB</option><option>ZIP</option><option>ISO Image</option>
     </select></label>
-    <label>From year <input id="from" type="number" min="1000" max="2100"></label>
-    <label>To year <input id="to" type="number" min="1000" max="2100"></label>
-  </div>
-  <p><label><input type="checkbox" role="switch" id="gore" class="switch" autocomplete="off"><span>Allow gore (may include graphic injury or death)</span></label></p>
-  <button id="go">Take me somewhere random</button>
-  <div id="out" role="status">Items come from strangers’ uploads, so some may be strange or not safe for work.</div>
+    <label>from year <input id="from" type="number" min="1000" max="2100"></label>
+    <label>to year <input id="to" type="number" min="1000" max="2100"></label>
+  </div></section>
+  <section id="content" hidden><fieldset><legend>CONTENT</legend>
+    <div class="row"><span><b>gore</b><em>graphic injury and death</em></span>
+      <span><label><input type="radio" name="g" id="goreoff" checked autocomplete="off"><span class="chip">OFF</span></label>
+      <label><input type="radio" name="g" id="gore" autocomplete="off"><span class="chip">ON</span></label></span></div>
+  </fieldset></section>
+  <section id="history" hidden>
+    <label class="row"><span><b>open automatically</b><em>new tab as soon as something is found</em></span><input type="checkbox" id="auto" checked></label>
+    <ul id="list"></ul>
+    <button type="button" class="mini" id="clear">Clear unsaved history</button>
+  </section>
 </main>
+</div>
+<footer>
+  <button id="go">Take me somewhere random</button>
+  <div class="tools"><button type="button" class="mini" id="copy" disabled>Copy last link</button><button type="button" class="mini" id="reset">Reset search</button><span>press R to roll again</span></div>
+  <div id="out" role="status">Items come from strangers’ uploads, so some may be strange or not safe for work.</div>
+</footer>
+</div>
 <aside id="talk" aria-labelledby="help" hidden>
   <button type="button" id="x" aria-label="Close">×</button>
   <h2 id="help">Need to talk to someone?</h2>
@@ -101,7 +155,7 @@ const out = document.getElementById("out");
 
 Object.entries(TYPES).forEach(([name, value], i) => {
   box.insertAdjacentHTML("beforeend",
-    `<label><input type="radio" name="t" value="${value}" ${i ? "" : "checked"}><span>${name}</span></label>`);
+    `<label class="row"><b>${name.toLowerCase()}</b><input type="radio" name="t" value="${value}" ${i ? "" : "checked"}><span class="chip">PICK</span></label>`);
 });
 
 // Items mentioning these words are skipped. Add your own to the list.
@@ -171,22 +225,52 @@ async function randomItem(type) {
 
 const gore = document.getElementById("gore");
 const sure = document.getElementById("sure");
+const goreoff = document.getElementById("goreoff");
+goreoff.onchange = () => { document.getElementById("talk").hidden = true; };
+const tabs = document.querySelectorAll("[data-tab]");
+const body = document.querySelector(".body");
+const ind = document.querySelector(".ind");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let resize;
+
+function moveHighlight() {
+  const active = document.querySelector("[aria-selected=true]");
+  ind.style.height = active.offsetHeight + "px";
+  ind.style.transform = `translateY(${active.offsetTop}px)`;
+}
+
+tabs.forEach(tab => tab.onclick = () => {
+  if (tab.getAttribute("aria-selected") === "true") return;
+  const before = body.getBoundingClientRect().height;
+  if (resize) resize.cancel();
+  tabs.forEach(t => {
+    t.setAttribute("aria-selected", t === tab);
+    document.getElementById(t.dataset.tab).hidden = t !== tab;
+  });
+  moveHighlight();
+  const after = body.getBoundingClientRect().height;
+  if (!calm.matches) resize = body.animate(
+    [{ height: before + "px" }, { height: after + "px" }],
+    { duration: 450, easing: "cubic-bezier(.22,1,.36,1)" });
+});
+moveHighlight();
+document.fonts.ready.then(moveHighlight);
 gore.onchange = () => {
   if (!gore.checked) { talk.hidden = true; return; }
-  gore.checked = false; // stays off until the person says yes
+  goreoff.checked = true; // stays off until the person says yes
   sure.returnValue = "";
   sure.showModal();
 };
 const talk = document.getElementById("talk");
 sure.onclose = () => {
-  gore.checked = sure.returnValue === "yes";
+  (sure.returnValue === "yes" ? gore : goreoff).checked = true;
   talk.hidden = !gore.checked;
 };
 document.getElementById("x").onclick = () => { talk.hidden = true; };
 
 go.onclick = async () => {
   // Open the tab during the click so popup blockers allow it.
-  const tab = window.open("", "_blank");
+  const tab = document.getElementById("auto").checked ? window.open("", "_blank") : null;
   if (tab) tab.opener = null;
   go.disabled = true;
   out.textContent = "Digging through the archive…";
@@ -199,6 +283,7 @@ go.onclick = async () => {
     link.rel = "noopener";
     link.textContent = [].concat(item.title || item.identifier)[0];
     out.replaceChildren("You found: ", link);
+    remember(url, link.textContent);
     if (tab) tab.location.href = url;
   } catch (e) {
     if (tab) tab.close();
@@ -206,6 +291,74 @@ go.onclick = async () => {
   }
   go.disabled = false;
 };
+
+// Saved in this browser only. Gore is deliberately never remembered.
+const $ = id => document.getElementById(id);
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+let items = load("ra-history", []);
+let last = "";
+
+function render() {
+  $("list").replaceChildren(...items.map(item => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = item.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = item.title;
+    const star = document.createElement("button");
+    star.type = "button"; star.className = "mini";
+    star.textContent = item.saved ? "★ saved" : "☆ save";
+    star.onclick = () => { item.saved = !item.saved; save("ra-history", items); render(); };
+    li.append(a, star);
+    return li;
+  }));
+  if (!items.length) $("list").textContent = "Nothing yet. Your finds will show up here.";
+}
+function remember(url, title) {
+  last = url;
+  $("copy").disabled = false;
+  $("copy").textContent = "Copy last link";
+  const old = items.find(i => i.url === url);
+  items = [{ url, title, saved: old?.saved }, ...items.filter(i => i.url !== url)];
+  items = items.filter((i, n) => i.saved || n < 30);
+  save("ra-history", items);
+  render();
+}
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(last); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Couldn’t copy"; }
+};
+$("clear").onclick = () => { items = items.filter(i => i.saved); save("ra-history", items); render(); };
+
+const fields = ["kw", "fmt", "from", "to"];
+function keep() {
+  const data = { auto: $("auto").checked, type: document.querySelector("input[name=t]:checked").value };
+  fields.forEach(id => data[id] = $(id).value);
+  save("ra-settings", data);
+}
+const prefs = load("ra-settings", null);
+if (prefs) {
+  fields.forEach(id => $(id).value = prefs[id] || "");
+  $("auto").checked = prefs.auto !== false;
+  const t = document.querySelector(`input[name=t][value="${prefs.type}"]`);
+  if (t) t.checked = true;
+}
+document.addEventListener("change", keep);
+$("reset").onclick = () => {
+  fields.forEach(id => $(id).value = "");
+  document.querySelector("input[name=t]").checked = true;
+  keep();
+};
+$("kw").onkeydown = e => { if (e.key === "Enter" && !go.disabled) go.click(); };
+document.addEventListener("keydown", e => {
+  if (e.key.toLowerCase() !== "r" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (go.disabled || document.querySelector("dialog[open]") || e.target.matches("input:not([type=radio]):not([type=checkbox]), select")) return;
+  go.click();
+});
+render();
 </script>
 </body>
 </html>
