@@ -6,16 +6,13 @@ A one-button website that takes you to a random item on [archive.org](https://ar
 
 - Choose Anything, Audio, Images, Video, Books and texts, Software or Old web collections
 - Gore is hidden by default and can be allowed with a toggle; the sexual content filter is always on
+- Narrow results by keywords, year range and file type
 - No fixed list of links: items are looked up live
 - A single `index.html` file with no build step, dependencies or API key
 
 ## How it works
 
-1. Picks a random upload date between 2002 and two days ago.
-2. Asks the archive.org search API how many items of your chosen type were added that day.
-3. Picks one of them at random and opens it in a new tab.
-
-Items from quieter days come up somewhat more often than items from busy days. On days with more than 10,000 matches, only the first 10,000 can be picked.
+The page asks the archive.org search API how many items match your choices. With 10,000 or fewer, it picks one with equal odds. With more, it tries random upload dates and picks an item from one of them.
 
 ## Publish with GitHub Pages
 
